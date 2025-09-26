@@ -1,0 +1,130 @@
+.services-section {
+  background: url('../assets/i6.jpg') no-repeat center/cover;
+  background-size: cover;
+  background-attachment: fixed; /* subtle parallax effect */
+  color: white;
+  position: relative;
+  padding-top: 180px;  /* more top space */
+  padding-bottom: 260px; /* more bottom space for overlapping cards */
+  min-height: 80vh; /* increased section height */
+  overflow: hidden;
+}
+
+.services-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4); /* overlay effect */
+  z-index: 1;
+}
+
+.row.g-4 {
+  position: relative;
+  z-index: 2; /* make sure cards are above overlay */
+  margin-bottom: -220px; /* pull cards down */
+}
+
+.service-card {
+  position: relative;
+  background:  #2C2B38
+;
+  color: #fff;
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  height: 400px; /* increased height */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  background: rgba(138, 99, 84, 1);
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(138, 75, 255, 0.2), rgba(93, 45, 253, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #8a4bff;
+  margin: 0 auto 20px;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .icon-circle {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, rgba(138, 75, 255, 0.4), rgba(93, 45, 253, 0.4));
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 992px) {
+  .service-card {
+    height: auto;
+    padding: 25px 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .service-card {
+    height: auto;
+    padding: 20px 10px;
+  }
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+.service-card button {
+  font-size: 0.95rem;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #5d2dfd, #9f6dfd);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 15px;
+  box-shadow: 0 5px 15px rgba(93, 45, 253, 0.3);
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.15);
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
+}
+
+.service-card button:hover::after {
+  left: 100%;
+}
+
+.service-card button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(93, 45, 253, 0.5);
+}
+
+h1{
+    color: #fff !important;
+}

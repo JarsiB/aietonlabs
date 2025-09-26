@@ -1,0 +1,199 @@
+.footer-section {
+  background: linear-gradient(270deg, #e95b20, #ff7a42, #8a4bff, #5d2dfd);
+  background-size: 800% 800%; /* stretch for smooth movement */
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  font-family: 'Roboto', sans-serif;
+  animation: gradientBG 20s ease infinite; /* smooth infinite animation */
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Footer overlay for depth */
+.footer-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  z-index: 0;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Headings */
+.footer-section h6 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+/* Paragraphs and links */
+.footer-section p, 
+.footer-section a, 
+.footer-section li {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+}
+
+.footer-section a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.footer-section a:hover {
+  color: #8a4bff;
+  text-decoration: underline;
+  transform: translateY(-2px);
+}
+
+/* Social icons */
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px; /* larger */
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 1.8rem; /* larger */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* AI-style animated glow effect */
+.social-icon::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #8a4bff, #5d2dfd, #ff7a42, #e95b20);
+  background-size: 400% 400%;
+  filter: blur(20px);
+  animation: glowAnim 5s linear infinite;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.social-icon i {
+  position: relative;
+  z-index: 1; /* ensure icon is above glow */
+}
+
+@keyframes glowAnim {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.social-icon:hover {
+  transform: translateY(-5px) scale(1.2);
+  box-shadow: 0 8px 20px rgba(138, 75, 255, 0.7);
+}
+
+/* Newsletter input container */
+.newsletter-box {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 50px;
+  box-shadow: 0 0 30px rgba(138, 75, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.newsletter-box::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #8a4bff, #5d2dfd, #ff7a42, #e95b20);
+  background-size: 400% 400%;
+  filter: blur(50px);
+  animation: gradientMove 8s linear infinite;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.newsletter-input,
+.newsletter-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* Input */
+.newsletter-input {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 50px 0 0 50px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Button */
+.newsletter-btn {
+  padding: 12px 25px;
+  border-radius: 0 50px 50px 0;
+  border: none;
+  background: #8a4bff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+  background: #5d2dfd;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(138, 75, 255, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .footer-section .row > [class^='col-'] {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .d-flex.gap-2 {
+    justify-content: center;
+  }
+  .newsletter-box {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .newsletter-input,
+  .newsletter-btn {
+    border-radius: 50px;
+    width: 100%;
+  }
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.4);
+}
