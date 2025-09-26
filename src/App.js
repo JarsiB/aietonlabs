@@ -52,11 +52,11 @@ function App() {
         />
 
         {/* <Route path="/" element={<Hero />} /> */}
-        <Route path="/aicc" element={<AICC />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/talent" element={<Talent />} />
-        <Route path="/team" element={<Team />} />
-        <Route path="/contactus" element={<Contact />} />
+        {/* <Route path="/" element={<AICC />} /> */}
+        {/* <Route path="/" element={<Services />} /> */}
+        {/* <Route path="/" element={<Talent />} /> */}
+        {/* <Route path="/" element={<Team />} /> */}
+        {/* <Route path="/" element={<Contact />} /> */}
       </Routes>
       <Footer/>
     </>
