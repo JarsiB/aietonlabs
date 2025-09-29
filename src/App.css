@@ -142,23 +142,56 @@ ul.navbar-nav {
     width: 140px !important;
   }
 }
-.custom-navbar {
-  padding: 0.6rem 1.5rem;
-  backdrop-filter: blur(12px);
-  background-color: rgba(46,46,56,0.85);
-  z-index: 9999;
-  transition: all 0.4s ease;
+
+/* Navbar container */
+.custom-navbar .container-fluid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* ✅ allow wrapping on smaller screens */
+  overflow-x: hidden; /* ✅ prevent horizontal scroll */
 }
 
-/* Media queries */
+.custom-navbar {
+  height: 100px; /* fixed navbar height */
+  padding: 0 1.5rem; /* horizontal padding */
+  backdrop-filter: blur(12px);
+  background-color: rgba(46, 46, 56, 0.85);
+  z-index: 9999;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center; /* vertically center content */
+  overflow: hidden; /* prevent logo from pushing navbar */
+}
+
+/* Logo */
+.logo-hover {
+  height: 140px;   /* bigger logo */
+  width: auto;     /* maintain aspect ratio */
+  max-height: 100%; /* make sure it fits navbar height */
+  transition: transform 0.3s ease;
+}
+
+/* Optional: scale logo on hover */
+.logo-hover:hover {
+  transform: scale(1.08);
+}
+
+/* Mobile / Tablet */
 @media screen and (max-width: 768px) {
   .custom-navbar {
-    padding: 0.4rem 1rem;
+    height: 80px;
+  }
+  .logo-hover {
+    height: 70px;
   }
 }
 
 @media screen and (max-width: 480px) {
   .custom-navbar {
-    padding: 0.3rem 0.8rem;
+    height: 60px;
+  }
+  .logo-hover {
+    height: 50px;
   }
 }
