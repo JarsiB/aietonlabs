@@ -31,7 +31,7 @@ function App() {
             <>
               <Home />
               <AboutAICompany />
-              {/* <MissionVision /> */}
+            
               <Vision/>
               <BeforeAfterSection />
               <ExperienceSection />
